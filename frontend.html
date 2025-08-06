@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role-Based Auth System - Test Page</title>
+    <link rel="stylesheet" href="main.css">
+   </head>
+<body>
+    <h1>Role-Based Authentication System</h1>
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('auth')">Authentication</button>
+        <button class="tab" onclick="showTab('admin')">Admin</button>
+        <button class="tab" onclick="showTab('editor')">Editor</button>
+        <button class="tab" onclick="showTab('viewer')">Viewer</button>
+    </div>
+
+    <div class="tab-content active" id="auth">
+        <div class="container">
+            <h2>Register</h2>
+            <div class="form-group">
+                <label>Username:</label>
+                <input type="text" id="reg-username" value="testuser">
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="reg-email" value="test@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="reg-password" value="password123">
+            </div>
+            <div class="form-group">
+                <label>Role:</label>
+                <select id="reg-role">
+                    <option value="viewer">Viewer</option>
+                    <option value="editor">Editor</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button onclick="register()">Register</button>
+            <div id="register-response" class="response"></div>
+        </div>
+
+        <div class="container">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="login-email" value="admin@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="login-password" value="admin123">
+            </div>
+            <button onclick="login()">Login</button>
+            <div id="login-response" class="response"></div>
+        </div>
+
+        <div class="container">
+            <h2>Token</h2>
+            <label>JWT Token:</label>
+            <textarea id="token" rows="3" readonly></textarea>
+        </div>
+    </div>
+    <div class="tab-content" id="admin">
+        <div class="container">
+            <h2>Admin Actions</h2>
+            <button onclick="getUsers()">Get All Users</button>
+            <button onclick="updateUserRole()">Update User Role</button>
+            <button onclick="deleteUser()">Delete User</button>
+            <div id="admin-response" class="response"></div>
+        </div>
+    </div>
+    <div class="tab-content" id="editor">
+        <div class="container">
+            <h2>Editor Actions</h2>
+            <button onclick="getContent()">Get All Content</button>
+            <div class="form-group">
+                <label>Title:</label>
+                <input type="text" id="content-title" value="New Post">
+            </div>
+            <div class="form-group">
+                <label>Body:</label>
+                <textarea id="content-body">This is the content body</textarea>
+            </div>
+            <button onclick="createContent()">Create Content</button>
+            <button onclick="updateContent()">Update Content</button>
+            <button onclick="deleteContent()">Delete Content</button>
+            <div id="editor-response" class="response"></div>
+        </div>
+    </div>
+    <div class="tab-content" id="viewer">
+        <div class="container">
+            <h2>Viewer Actions</h2>
+            <button onclick="getViewerContent()">Get All Content</button>
+            <button onclick="getProfile()">Get Profile</button>
+            <div id="viewer-response" class="response"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
